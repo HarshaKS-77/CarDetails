@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- tailwind css  -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body{
+            background-color: rgba(0, 255, 255, 0.044);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 class="text-center text-4xl text-blue-800 py-8">Car World</h1>
+    <div class="grid grid-cols-6 gap-4 ">
+        <div class="col-span-4 col-start-2 mb-10">
+
+            <form class="max-w-sm mx-auto border-1 border-gray-200 rounded-2xl shadow-xl p-10">
+                <h1 class="text-2xl text-center text-blue-600">Enter Details</h1>
+
+                <div class="mb-5">
+                    <label for="base-input" class="block mb-2 text-1xl font-medium text-gray-900">Brand</label>
+                    <input type="text" id="Brand"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <div class="mb-5">
+                    <label for="base-input" class="block mb-2 text-1xl font-medium text-gray-900">Price</label>
+                    <input type="text" id="Price"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <div class="mb-5">
+                    <label for="base-input" class="block mb-2 text-1xl font-medium text-gray-900">Key</label>
+                    <input type="text" id="Key"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <div class="mb-5 text-2xl text-center">
+                    <button type="button" onclick="addRecords()"
+                        class="border-2 rounded-xl px-8 mt-7 border-green-400">Store
+                        Records</button>
+                </div>
+
+
+            </form>
+
+        </div>
+        <div class="col-start-1 col-end-4 ...">
+            <form class="max-w-sm mx-auto border-1 border-gray-200 rounded-2xl shadow-xl p-10">
+                <h1 class="text-2xl text-center text-blue-600">Enter Key to Retrieve Item</h1>
+
+                <div class="mb-5">
+                    <label for="base-input" class="block mb-2 text-1xl font-medium text-gray-900">key</label>
+                    <input type="text" id="SearchKey"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+                <div id="result">
+
+                </div>
+
+                <div class="mb-5 text-2xl text-center">
+                    <button type="button" onclick="getRecords()"
+                        class="border-2 rounded-xl px-8 mt-7 border-blue-400">Retrieve Records</button>
+                </div>
+
+
+
+
+            </form>
+
+        </div>
+        <div class="col-start-4 col-end-7 ...">
+            <form class="max-w-sm mx-auto border-1 border-gray-200 rounded-2xl shadow-xl p-10">
+                <h1 class="text-2xl text-center text-blue-600">Enter Key to Delete Item</h1>
+
+                <div class="mb-5">
+                    <label for="base-input" class="block mb-2 text-1xl font-medium text-gray-900">key</label>
+                    <input type="text" id="deleteKey"
+                        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:border-gray-600 dark:placeholder-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                </div>
+
+                <div class="mb-5 text-2xl text-center">
+                    <button type="button" onclick="deleteRecords()"
+                        class="border-2 rounded-xl px-8 mt-7 border-red-400">Delete Item</button>
+                </div>
+
+            </form>
+        </div>
+        <div class="col-start-1 col-end-7 my-10">
+
+            <div class="mb-5 text-2xl text-center">
+                <button type="button" onclick="removeAll()"
+                    class="border-2 rounded-xl px-90 mt-7 shadow-xl  border-gray-300">Clear All Records</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addRecords() {
+            let newRecord = {
+                brand: Brand.value,
+                price: Price.value,
+                key: Key.value
+            }
+            console.log(newRecord);
+            if (newRecord.brand == '' || newRecord.price == '' || newRecord.key == '') {
+                alert('fill the form')
+            }
+            else {
+                if (newRecord.key in localStorage) {
+                    alert('Already Exist')
+                }
+                else {
+                    localStorage.setItem(newRecord.key, JSON.stringify(newRecord))
+
+                    alert('New Record Add Successfuly')
+                    Brand.value = ""
+                    Price.value = ""
+                    Key.value = ""
+                }
+            }
+
+
+        }
+
+        function getRecords() {
+            let searchKey = SearchKey.value
+            console.log(searchKey);
+            if (searchKey in localStorage) {
+                let Records = JSON.parse(localStorage.getItem(searchKey))
+                console.log(Records); // object
+                result.innerHTML = `
+                <p>Key : ${Records.key}</p>
+                <p>Brand : ${Records.brand}</p>
+                <p>Price : ${Records.price}</p>
+                `
+                SearchKey.value = ""
+
+
+            }
+            else {
+                alert('Record not Fount')
+            }
+
+        }
+        function deleteRecords() {
+            let Key = deleteKey.value
+            console.log(Key);
+            if (Key in localStorage) {
+                let isRemove = confirm('Are sure You Want to delete this Record')
+                if (isRemove) {
+                    localStorage.removeItem(Key)
+                    alert('Record Removed')
+                    deleteKey.value = ""
+                }
+                else {
+                    deleteKey.value = ""
+                }
+            }
+            else {
+                alert('Record Not Found')
+            }
+
+        }
+        function removeAll() {
+            let isClear = confirm('are you sure you want to clear all records')
+            console.log(isClear);
+            if (isClear) {
+                localStorage.clear()
+                alert('All Records Removed')
+            }
+
+
+        }
+    </script>
+</body>
+
+</html>
